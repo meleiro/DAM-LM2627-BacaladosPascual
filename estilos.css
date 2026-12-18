@@ -1,579 +1,966 @@
 /* =====================================================
    BACALADOS PASCUAL
-   Sesión 1 - Fundamentos de CSS
+   Fundamentos de CSS y modelo de caja
    ===================================================== */
 
 
 /* =====================================================
-   1. ESTILOS DE LOS TÍTULOS
-   Selectores de etiqueta
+   0. CONFIGURACIÓN GENERAL
+   Selector universal
    ===================================================== */
 
-/* Selecciona todos los títulos de nivel 1 del documento. */
-h1 {
+/* El asterisco (*) es el selector universal.
+   Permite seleccionar todos los elementos HTML
+   del documento. */
 
-    /* Establece el color del texto en azul. */
-    color: blue;
+* {
 
-    /* Establece el tamaño de la fuente.
-       Si la fuente raíz es de 16px, equivale a 40px. */
-    font-size: 2.5rem;
+    /* Establece el modelo de caja border-box.
 
-    /* Centra horizontalmente el texto. */
-    text-align: center;
-}
+       Con este modelo, la anchura y la altura
+       de un elemento incluyen:
 
+       - El contenido (content).
+       - El espacio interior (padding).
+       - El borde (border).
 
-/* Selecciona todos los títulos de nivel 2. */
-h2 {
+       El margen exterior (margin) no está incluido.
 
-    /* Establece un tamaño inferior al de los títulos h1. */
-    font-size: 1.8rem;
+       De esta manera, si establecemos una anchura
+       de 300px, el padding y el borde estarán
+       incluidos dentro de esos 300px. */
 
-    /* Establece el color mediante un valor hexadecimal. */
-    color: #103030;
-}
-
-
-/* Selecciona todos los títulos de nivel 3. */
-h3 {
-
-    /* Establece un tamaño inferior al de los títulos h2. */
-    font-size: 1.3rem;
-
-    /* Utiliza el mismo color que los títulos h2. */
-    color: #103030;
+    box-sizing: border-box;
 }
 
 
 /* =====================================================
-   2. ESTILOS DE LA CABECERA
-   Selector de etiqueta
-   ===================================================== */
-
-/* Selecciona todos los elementos header del documento. */
-header {
-
-    /* Establece un color azul claro como fondo. */
-    background-color: lightblue;
-}
-
-
-/* =====================================================
-   3. ESTILOS GENERALES DE LA PÁGINA
+   1. ESTILOS GENERALES
    Selector de etiqueta y herencia
    ===================================================== */
 
-/* Selecciona el cuerpo del documento HTML.
-   Algunas propiedades se transmitirán por herencia
-   a los elementos que se encuentren en su interior. */
+/* Seleccionamos el cuerpo del documento HTML.
+
+   Algunas de las propiedades establecidas en body
+   serán heredadas por sus elementos descendientes,
+   siempre que estos no tengan otro valor definido. */
+
 body {
 
-    /* Establece el color de fondo general de la página. */
-    background-color: #f6f2e9;
+    /* Establece el color de fondo general de la página
+       mediante un valor hexadecimal. */
+
+    background-color: #add8e6;
+
 
     /* Establece el color general del texto.
-       Los descendientes podrán heredar este color
-       si no tienen otro color definido. */
+
+       Los elementos descendientes podrán heredar
+       este color si no tienen otro asignado. */
+
     color: #555555;
+
 
     /* Establece la familia tipográfica.
 
-       El navegador intentará utilizar Arial.
-       Si no está disponible, utilizará Helvetica.
-       Si tampoco está disponible, utilizará una
-       fuente genérica de tipo sans-serif. */
-    font-family: Arial, Helvetica, sans-serif;
+       El navegador intentará utilizar las fuentes
+       en el siguiente orden:
 
-    /* Establece el tamaño base del texto en 16 píxeles. */
-    font-size: 16px;
+       1. Georgia.
+       2. Times New Roman.
+       3. Cualquier fuente genérica de tipo serif.
 
-    /* Establece la altura de línea en 1,6 veces
-       el tamaño de fuente del elemento.
+       Las fuentes serif se caracterizan por tener
+       pequeños remates en los extremos de las letras. */
 
-       Facilita la lectura al aumentar la separación
-       entre las líneas de texto. */
-    line-height: 1.6;
+    font-family: Georgia, "Times New Roman", serif;
+
+
+    /* Establece el tamaño general del texto en
+       18 píxeles. */
+
+    font-size: 18px;
+
+
+    /* Establece la altura de línea en dos veces
+       el tamaño de fuente de cada elemento.
+
+       Por ejemplo, para un texto de 18px:
+
+       18px x 2 = 36px de altura de línea.
+
+       Esta propiedad facilita la lectura al aumentar
+       el espacio entre las líneas de texto. */
+
+    line-height: 2;
+
 
     /* Elimina el margen exterior que el navegador
-       aplica por defecto al elemento body. */
+       aplica por defecto al elemento body.
+
+       Permite que la página llegue hasta los límites
+       de la ventana del navegador. */
+
     margin: 0;
 }
 
 
 /* =====================================================
-   4. ESTILOS DE LA CABECERA PRINCIPAL
-   Selector de identificador (ID)
+   2. TÍTULOS
+   Selectores de etiqueta
    ===================================================== */
 
-/* Selecciona el elemento HTML que tiene id="cabecera".
+/* Selecciona todos los títulos de primer nivel. */
 
-   El símbolo # permite seleccionar un identificador.
+h1 {
 
-   Un identificador debe ser único dentro del documento. */
+    /* Establece el color del título en azul oscuro. */
+
+    color: darkblue;
+
+
+    /* Establece el tamaño mediante la unidad rem.
+
+       La unidad rem toma como referencia el tamaño
+       de fuente del elemento raíz html.
+
+       Si el tamaño de fuente raíz es de 16px:
+
+       3rem = 3 x 16px = 48px.
+
+       No toma como referencia el tamaño de fuente
+       establecido en body. */
+
+    font-size: 3rem;
+
+
+    /* Centra horizontalmente el texto dentro
+       de su contenedor. */
+
+    text-align: center;
+}
+
+
+/* Selecciona todos los títulos de segundo nivel. */
+
+h2 {
+
+    /* Establece un tamaño inferior al de los h1.
+
+       Si la fuente raíz es de 16px:
+
+       2rem = 32px. */
+
+    font-size: 2rem;
+
+
+    /* Establece el color del texto en verde oscuro. */
+
+    color: darkgreen;
+
+
+    /* Centra horizontalmente el texto. */
+
+    text-align: center;
+}
+
+
+/* Selecciona todos los títulos de tercer nivel. */
+
+h3 {
+
+    /* Establece un tamaño inferior al de los h2.
+
+       Si la fuente raíz es de 16px:
+
+       1.5rem = 24px.
+
+       De esta manera mantenemos una jerarquía
+       visual entre los diferentes títulos. */
+
+    font-size: 1.5rem;
+
+
+    /* Establece el color del texto en marrón. */
+
+    color: brown;
+}
+
+
+/* =====================================================
+   3. PÁRRAFOS
+   ===================================================== */
+
+/* Selecciona todos los elementos p del documento. */
+
+p {
+
+    /* Establece el color general de los párrafos.
+
+       Este color prevalece sobre el que los párrafos
+       podrían recibir por herencia desde body. */
+
+    color: #333333;
+
+
+    /* Establece el tamaño de fuente de los párrafos.
+
+       Si la fuente raíz es de 16px:
+
+       1.1rem = 17.6px. */
+
+    font-size: 1.1rem;
+
+
+    /* Establece una altura de línea de 1.8 veces
+       el tamaño de fuente del párrafo.
+
+       Sustituye el valor 2 que podría heredar
+       desde el elemento body. */
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   4. CABECERA
+   Selectores de etiqueta e identificador
+   ===================================================== */
+
+/* Selecciona todos los elementos header del documento. */
+
+header {
+
+    /* Establece un color azul claro como fondo
+       de los elementos header. */
+
+    background-color: lightblue;
+}
+
+
+/* Selecciona el elemento que tiene id="cabecera".
+
+   El símbolo # permite seleccionar un elemento
+   mediante su identificador.
+
+   Un identificador debe ser único dentro
+   del documento HTML. */
+
 #cabecera {
 
-    /* Establece un color crema como fondo.
+    /* Establece un color de fondo de respaldo.
 
-       Aunque anteriormente hemos definido lightblue
-       para la etiqueta header, esta regla tiene mayor
-       especificidad porque utiliza un identificador.
+       El selector de identificador #cabecera tiene
+       mayor especificidad que el selector de
+       etiqueta header.
 
-       Por tanto, si el header tiene id="cabecera",
-       prevalecerá el color bisque. */
+       Por tanto, si ambas reglas seleccionan el mismo
+       elemento, prevalecerá el valor bisque.
+
+       Este color quedará detrás del degradado
+       definido a continuación. */
+
     background-color: bisque;
 
-    /* Establece el color negro para el texto.
+
+    /* Establece una imagen de fondo generada mediante
+       la función linear-gradient().
+
+       Esta función permite crear una transición
+       progresiva entre dos o más colores.
+
+       En este caso utilizamos:
+
+       300deg  -> Dirección del degradado.
+       #103030 -> Color inicial.
+       #22667a -> Color final.
+
+       No necesitamos utilizar un archivo de imagen,
+       ya que el navegador genera el degradado
+       directamente mediante CSS. */
+
+    background-image: linear-gradient(
+        300deg,
+        #103030,
+        #22667a
+    );
+
+
+    /* Establece el color general del texto
+       de la cabecera.
 
        Los elementos descendientes podrán heredar
-       este color si no tienen otro definido. */
+       este color si no tienen otro asignado
+       directamente mediante una regla CSS. */
+
     color: black;
 
-    /* Centra horizontalmente el texto de la cabecera. */
+
+    /* Centra horizontalmente el contenido en línea
+       de la cabecera.
+
+       Esta propiedad también puede ser heredada
+       por los elementos descendientes. */
+
     text-align: center;
 
-    /* Añade 30 píxeles de espacio interior en los
-       cuatro lados del elemento.
 
-       El padding separa el contenido de los límites
-       de su contenedor. */
-    padding: 30px;
+    /* Añade 60px de espacio interior en los
+       cuatro lados de la cabecera.
+
+       Es equivalente a escribir:
+
+       padding-top: 60px;
+       padding-right: 60px;
+       padding-bottom: 60px;
+       padding-left: 60px;
+
+       El padding separa el contenido de los
+       límites interiores de su contenedor. */
+
+    padding: 60px;
 }
 
 
 /* =====================================================
-   5. ESTILOS DEL ESLOGAN
-   Selector de clase
+   5. MARCA COMERCIAL Y ESLOGAN
+   Selectores de clase
    ===================================================== */
 
-/* Selecciona todos los elementos HTML que tienen
-   class="eslogan".
+/* Selecciona todos los elementos que tienen
+   asignada la clase marca.
 
-   El punto permite seleccionar una clase.
+   El punto (.) permite seleccionar una clase.
 
-   Una misma clase puede utilizarse en varios elementos
-   del documento HTML. */
-.eslogan {
+   Una misma clase puede asignarse a varios
+   elementos del documento HTML. */
+
+.marca {
+
+    /* Establece el color del texto en marrón. */
+
+    color: brown;
+
+
+    /* Establece el tamaño de fuente utilizando
+       una unidad relativa al elemento raíz. */
+
+    font-size: 1.1rem;
+
 
     /* Muestra el texto en cursiva. */
+
     font-style: italic;
+}
 
-    /* Establece el tamaño de la fuente utilizando rem,
-       una unidad relativa al tamaño de fuente raíz. */
-    font-size: 1.2rem;
 
-    /* Establece el color del texto en violeta azulado.
+/* Selecciona todos los elementos que tienen
+   asignada la clase eslogan. */
 
-       Este color sustituye al que podría heredar
-       del elemento padre. */
-    color: blueviolet;
+.eslogan {
+
+    /* Muestra el texto con su estilo normal,
+       sin cursiva.
+
+       El valor normal permite eliminar un estilo
+       italic establecido anteriormente. */
+
+    font-style: normal;
+
+
+    /* Aumenta el tamaño de fuente del eslogan.
+
+       Si la fuente raíz es de 16px:
+
+       1.5rem = 24px. */
+
+    font-size: 1.5rem;
+
+
+    /* Establece un color amarillo claro mediante
+       un valor hexadecimal.
+
+       Este color permite destacar el eslogan
+       sobre el fondo oscuro de la cabecera. */
+
+    color: #f2f2b2;
+
+
+    /* Alinea el texto del eslogan a la derecha.
+
+       Esta declaración sustituye la alineación
+       centrada que podría heredar desde #cabecera. */
+
+    text-align: right;
 }
 
 
 /* =====================================================
-   6. ESTILOS DEL MENÚ DE NAVEGACIÓN
-   Selector de etiqueta
+   6. MENÚ DE NAVEGACIÓN
    ===================================================== */
 
 /* Selecciona todos los elementos nav del documento. */
+
 nav {
 
-    /* Establece un color verde como fondo del menú. */
-    background-color: #559955;
+    /* Establece un color azul oscuro como fondo
+       del menú de navegación. */
 
-    /* Añade 15 píxeles de espacio interior
-       en los cuatro lados del menú. */
-    padding: 15px;
+    background-color: #103b50;
+
+
+    /* Centra horizontalmente el contenido en línea
+       del menú, incluidos los enlaces que tienen
+       display: inline-block. */
+
+    text-align: center;
+
+
+    /* Añade 30px de espacio interior en los
+       cuatro lados del menú.
+
+       Separa los enlaces de los límites
+       interiores del elemento nav. */
+
+    padding: 30px;
+
+
+    /* Añade 20px de margen exterior en los
+       cuatro lados del menú.
+
+       A diferencia del padding, el margin genera
+       espacio fuera de los límites del elemento. */
+
+    margin: 20px;
 }
 
 
-/* =====================================================
-   7. ESTILOS DE LOS ENLACES DEL MENÚ
-   Selector descendiente
-   ===================================================== */
+/* Selector descendiente.
 
-/* Selecciona todos los elementos a que se encuentran
-   dentro de un elemento nav.
-
-   El espacio entre nav y a representa un combinador
-   descendiente.
+   Selecciona todos los elementos a que se encuentran
+   dentro de un elemento nav, independientemente
+   de su nivel de profundidad.
 
    No afecta a los enlaces situados fuera del menú
    de navegación. */
+
 nav a {
 
     /* Establece el color blanco para los enlaces. */
+
     color: white;
+
 
     /* Elimina el subrayado que los navegadores
        aplican por defecto a los enlaces. */
+
     text-decoration: none;
+
+
+    /* Añade 10px de margen exterior alrededor
+       de cada enlace.
+
+       Permite generar separación entre las
+       diferentes opciones del menú. */
+
+    margin: 10px;
+
+
+    /* Añade 10px de espacio interior alrededor
+       del contenido de cada enlace.
+
+       Aumenta el tamaño de su superficie visible
+       y de la zona sobre la que podemos pulsar. */
+
+    padding: 10px;
+
+
+    /* Establece un color de fondo individual
+       para cada enlace.
+
+       Permite diferenciar visualmente cada opción
+       respecto al fondo general del menú. */
+
+    background-color: #21617a;
+
+
+    /* Modifica el comportamiento visual del enlace.
+
+       Los enlaces son elementos en línea (inline)
+       por defecto.
+
+       El valor inline-block permite que los enlaces:
+
+       - Se sitúen unos al lado de otros.
+       - Admitan propiedades width y height.
+       - Respeten el espaciado vertical y horizontal.
+       - Se comporten como cajas dentro de una línea.
+
+       Si no existe espacio suficiente, los enlaces
+       podrán pasar a la siguiente línea. */
+
+    display: inline-block;
+
+
+    /* Redondea las cuatro esquinas de cada enlace
+       utilizando un radio de 6px.
+
+       De esta manera conseguimos que los enlaces
+       tengan una apariencia similar a la de un botón. */
+
+    border-radius: 6px;
 }
 
 
 /* =====================================================
-   EJERCICIOS PROPUESTOS
-   Práctica de los fundamentos de CSS
-   =====================================================
-
-   Realiza los siguientes ejercicios utilizando únicamente
-   las propiedades y los tipos de selectores que hemos
-   trabajado durante la sesión.
-
-   Guarda los cambios y comprueba el resultado en el
-   navegador después de realizar cada ejercicio.
-
-   No utilices JavaScript ni estilos en línea.
-   Trabaja desde este archivo CSS.
-
+   7. ARTÍCULOS
    ===================================================== */
+
+/* Selecciona todos los elementos article del HTML.
+
+   Estos elementos permiten representar contenidos
+   independientes, como las fichas de productos. */
+
+article {
+
+    /* Establece un fondo blanco para los artículos. */
+
+    background-color: white;
+
+
+    /* Añade 20px de espacio interior alrededor
+       del contenido de cada artículo. */
+
+    padding: 20px;
+
+
+    /* Añade 15px de margen exterior alrededor
+       de cada artículo.
+
+       Permite separarlo de los elementos
+       que se encuentran a su alrededor. */
+
+    margin: 15px;
+}
 
 
 /* =====================================================
-   BLOQUE 1. COLORES Y FONDOS
+   8. TARJETAS DE PRODUCTOS
+   Modelo de caja, bordes, dimensiones y sombras
    ===================================================== */
 
+/* Selecciona todos los elementos que tienen
+   asignada la clase tarjeta.
 
-/* TODO 01 - Cambiar el fondo de la página.
+   Si un elemento article también tiene esta clase,
+   las propiedades de .tarjeta tendrán mayor
+   especificidad que las del selector article. */
 
-   Modifica el color de fondo general de la página
-   utilizando un tono azul claro.
+.tarjeta {
 
-   Utiliza el selector body y la propiedad
-   background-color.
+    /* Establece un fondo blanco para las tarjetas. */
 
-   Prueba primero con el nombre de un color y después
-   con un valor hexadecimal.
-*/
-
-
-/* TODO 02 - Cambiar el color del título principal.
-
-   Modifica el título "Bacalados Pascual" para que
-   aparezca en color azul oscuro.
-
-   Utiliza el selector h1 y la propiedad color.
-*/
+    background-color: white;
 
 
-/* TODO 03 - Personalizar los títulos secundarios.
+    /* Añade 25px de espacio interior en los
+       cuatro lados de la tarjeta.
 
-   Establece un color verde oscuro para todos los
-   títulos h2 y un color marrón para los títulos h3.
+       Este valor prevalece sobre los 20px
+       establecidos mediante el selector article,
+       porque el selector de clase tiene mayor
+       especificidad. */
 
-   Comprueba qué elementos del HTML se modifican.
-*/
-
-
-/* TODO 04 - Personalizar el menú de navegación.
-
-   Cambia el color de fondo del menú de navegación
-   por un azul oscuro.
-
-   Mantén los enlaces en color blanco para conseguir
-   un buen contraste entre el texto y el fondo.
-*/
+    padding: 25px;
 
 
-/* TODO 05 - Personalizar el eslogan.
+    /* Añade 20px de margen exterior alrededor
+       de cada tarjeta.
 
-   Cambia el color del eslogan por un color naranja
-   oscuro utilizando su selector de clase.
-*/
+       Este espacio no forma parte de la anchura
+       establecida mediante width. */
+
+    margin: 20px;
+
+
+    /* Establece el borde exterior de la tarjeta.
+
+       La propiedad border permite definir tres
+       características en una única declaración:
+
+       2px     -> Grosor del borde.
+       solid   -> Estilo continuo.
+       #101010 -> Color del borde.
+
+       Es equivalente a escribir:
+
+       border-width: 2px;
+       border-style: solid;
+       border-color: #101010;
+
+       Otros estilos de borde posibles son:
+
+       dashed -> Borde discontinuo.
+       dotted -> Borde de puntos.
+       double -> Borde doble.
+       none   -> Sin borde. */
+
+    border: 2px solid #101010;
+
+
+    /* Redondea individualmente las cuatro esquinas
+       de la tarjeta.
+
+       Los valores se interpretan siguiendo el
+       sentido de las agujas del reloj, comenzando
+       por la esquina superior izquierda.
+
+       12px -> Esquina superior izquierda.
+       30px -> Esquina superior derecha.
+       40px -> Esquina inferior derecha.
+       45px -> Esquina inferior izquierda.
+
+       Si utilizásemos un único valor, se aplicaría
+       el mismo radio a las cuatro esquinas. */
+
+    border-radius: 12px 30px 40px 45px;
+
+
+    /* Establece una anchura de 300px para la tarjeta.
+
+       Como utilizamos el modelo border-box,
+       esta anchura incluye el contenido,
+       el padding y el borde.
+
+       El margen exterior no está incluido.
+
+       Al tratarse de una anchura fija, la tarjeta
+       podría superar el espacio disponible en
+       contenedores o pantallas muy estrechas. */
+
+    width: 300px;
+
+
+    /* Establece explícitamente el modelo de caja
+       border-box para las tarjetas.
+
+       Aunque esta propiedad ya está definida mediante
+       el selector universal *, podemos utilizarla
+       aquí para recordar su funcionamiento.
+
+       Con los valores actuales de la tarjeta:
+
+       Anchura total: 300px.
+       Padding izquierdo: 25px.
+       Padding derecho: 25px.
+       Borde izquierdo: 2px.
+       Borde derecho: 2px.
+
+       Anchura disponible para el contenido:
+
+       300 - 25 - 25 - 2 - 2 = 246px.
+
+       Si utilizásemos content-box, la anchura
+       exterior de la tarjeta sería:
+
+       300 + 25 + 25 + 2 + 2 = 354px.
+
+       En ambos casos, los márgenes exteriores
+       se contabilizan aparte. */
+
+    box-sizing: border-box;
+
+
+    /* Añade una sombra alrededor de la tarjeta.
+
+       La propiedad box-shadow recibe los siguientes
+       valores en este ejemplo:
+
+       0    -> Desplazamiento horizontal.
+       40px -> Desplazamiento vertical.
+       12px -> Radio de desenfoque.
+       rgba -> Color y opacidad de la sombra.
+
+       El desplazamiento horizontal positivo mueve
+       la sombra hacia la derecha.
+
+       El desplazamiento horizontal negativo mueve
+       la sombra hacia la izquierda.
+
+       El desplazamiento vertical positivo mueve
+       la sombra hacia abajo.
+
+       El desplazamiento vertical negativo mueve
+       la sombra hacia arriba.
+
+       La función rgba() permite establecer:
+
+       R -> Componente rojo.
+       G -> Componente verde.
+       B -> Componente azul.
+       A -> Canal alfa u opacidad.
+
+       rgba(0, 0, 0, 0.15) representa un color negro
+       con una opacidad del 15%.
+
+       La sombra es un efecto visual y no modifica
+       las dimensiones de la caja. */
+
+    box-shadow: 0 40px 12px rgba(0, 0, 0, 0.15);
+}
 
 
 /* =====================================================
-   BLOQUE 2. TIPOGRAFÍA
+   9. IMÁGENES DE LOS PRODUCTOS
+   Selectores descendientes y dimensiones
    ===================================================== */
 
+/* Selecciona únicamente las imágenes que se encuentran
+   dentro de elementos que tienen la clase tarjeta.
 
-/* TODO 06 - Cambiar la familia tipográfica.
+   No afecta a otras imágenes del documento HTML. */
 
-   Modifica la propiedad font-family del body para
-   utilizar las siguientes fuentes, en este orden:
+.tarjeta img {
 
-       Georgia
-       Times New Roman
-       serif
+    /* Establece una anchura de 200px para las imágenes
+       de los productos. */
 
-   Comprueba qué elementos cambian de tipografía.
-*/
-
-
-/* TODO 07 - Modificar el tamaño del título principal.
-
-   Aumenta el tamaño de fuente del título h1 hasta
-   alcanzar los 3rem.
-
-   Calcula a cuántos píxeles equivaldría si el tamaño
-   de fuente raíz fuese de 16px.
-*/
+    width: 200px;
 
 
-/* TODO 08 - Modificar los títulos secundarios.
+    /* Permite que el navegador calcule automáticamente
+       la altura de la imagen.
 
-   Establece un tamaño de 2rem para los títulos h2
-   y de 1.5rem para los títulos h3.
+       Al establecer una anchura y utilizar height: auto,
+       conseguimos conservar sus proporciones originales.
 
-   Mantén una jerarquía visual entre los tres niveles
-   de títulos.
-*/
+       De esta manera evitamos que la imagen se
+       deforme al modificar sus dimensiones. */
 
-
-/* TODO 09 - Modificar el tamaño general del texto.
-
-   Cambia el tamaño de fuente del body a 18px.
-
-   Observa qué elementos aumentan de tamaño y cuáles
-   mantienen su tamaño anterior.
-
-   Reflexiona sobre la diferencia entre el tamaño
-   de fuente del body y el del elemento raíz html.
-*/
+    height: auto;
 
 
-/* TODO 10 - Modificar el interlineado.
+    /* Establece como anchura máxima el 100% del
+       espacio disponible en su contenedor.
 
-   Cambia la propiedad line-height del body a 2.
+       Si el contenedor tiene una anchura inferior
+       a 200px, la imagen podrá reducir su tamaño.
 
-   Comprueba cómo afecta a la separación entre las
-   líneas de los párrafos.
+       Esta propiedad ayuda a evitar que la imagen
+       desborde los límites de su contenedor. */
 
-   Después, prueba con un valor de 1 y compara
-   ambos resultados.
-*/
-
-
-/* TODO 11 - Eliminar la cursiva del eslogan.
-
-   Modifica la propiedad font-style para que el
-   eslogan deje de mostrarse en cursiva.
-
-   Investiga qué valor permite mostrar el texto
-   con su estilo normal.
-*/
+    max-width: 100%;
 
 
-/* TODO 12 - Aumentar el tamaño del eslogan.
+    /* Añade un borde continuo de 1px de grosor
+       y color gris claro alrededor de la imagen. */
 
-   Establece un tamaño de fuente de 1.5rem para
-   todos los elementos de la clase eslogan.
-*/
+    border: 1px solid #cccccc;
+
+
+    /* Redondea las cuatro esquinas de la imagen
+       utilizando un radio de 15px. */
+
+    border-radius: 15px;
+
+
+    /* Hace que la imagen se comporte como un
+       elemento de bloque.
+
+       Por defecto, las imágenes se integran en
+       el flujo de elementos en línea.
+
+       Al utilizar display: block, la imagen genera
+       una caja de bloque y podemos centrarla
+       mediante márgenes horizontales automáticos. */
+
+    display: block;
+
+
+    /* Establece dos valores para la propiedad margin.
+
+       Primer valor: 0.
+       Márgenes superior e inferior.
+
+       Segundo valor: auto.
+       Márgenes izquierdo y derecho.
+
+       El navegador reparte el espacio horizontal
+       disponible entre ambos márgenes.
+
+       De esta manera conseguimos centrar la imagen
+       horizontalmente dentro de la tarjeta.
+
+       Es equivalente a escribir:
+
+       margin-top: 0;
+       margin-right: auto;
+       margin-bottom: 0;
+       margin-left: auto; */
+
+    margin: 0 auto;
+}
 
 
 /* =====================================================
-   BLOQUE 3. ALINEACIÓN DEL TEXTO
+   10. PRECIOS DE LOS PRODUCTOS
    ===================================================== */
 
+/* Selecciona todos los elementos que tienen
+   asignada la clase precio.
 
-/* TODO 13 - Alinear el título principal.
+   Podemos reutilizar esta clase en todos los
+   productos del catálogo para que sus precios
+   tengan una apariencia uniforme. */
 
-   Modifica la propiedad text-align del h1 para
-   alinear el título a la izquierda.
+.precio {
 
-   Después, prueba a alinearlo a la derecha.
+    /* Establece un color verde oscuro para destacar
+       visualmente el precio del producto. */
 
-   Finalmente, vuelve a centrarlo.
-*/
-
-
-/* TODO 14 - Centrar los títulos secundarios.
-
-   Añade la propiedad text-align al selector h2
-   para centrar todos los títulos de segundo nivel.
-*/
+    color: darkgreen;
 
 
-/* TODO 15 - Centrar el menú de navegación.
+    /* Aumenta el tamaño de fuente respecto
+       al texto descriptivo del producto.
 
-   Añade una propiedad al selector nav que permita
-   centrar horizontalmente el contenido del menú.
+       Si la fuente raíz es de 16px:
 
-   No es necesario modificar el código HTML.
-*/
+       1.5rem = 24px. */
+
+    font-size: 1.5rem;
 
 
-/* TODO 16 - Alinear el eslogan.
+    /* Centra horizontalmente el texto del precio
+       dentro de su contenedor. */
 
-   Alinea el texto del eslogan a la derecha sin
-   modificar la alineación del resto de los elementos
-   de la cabecera.
-
-   Utiliza el selector de clase correspondiente.
-*/
+    text-align: center;
+}
 
 
 /* =====================================================
-   BLOQUE 4. MÁRGENES Y ESPACIADO
+   11. PIE DE PÁGINA
    ===================================================== */
 
+/* Selecciona todos los elementos footer del documento. */
 
-/* TODO 17 - Aumentar el espacio interior de la cabecera.
+footer {
 
-   Modifica el padding de #cabecera para que tenga
-   60 píxeles de espacio interior.
+    /* Establece un fondo azul oscuro para el
+       pie de página.
 
-   Comprueba cómo cambia el tamaño de la cabecera
-   sin modificar el tamaño de su texto.
-*/
+       Utilizamos el mismo color que en el menú
+       de navegación para mantener una apariencia
+       visual uniforme. */
 
-
-/* TODO 18 - Reducir el espacio interior del menú.
-
-   Modifica el padding del elemento nav para que
-   tenga únicamente 5 píxeles de espacio interior.
-
-   Compara el resultado con el diseño anterior.
-*/
+    background-color: #103b50;
 
 
-/* TODO 19 - Añadir un margen exterior a la página.
+    /* Establece el color general del texto en blanco.
 
-   Modifica la propiedad margin del body para que
-   tenga un margen exterior de 20 píxeles.
+       Los elementos descendientes podrán heredar
+       este color si no tienen otro definido. */
 
-   Comprueba la separación que aparece entre la
-   página y los límites de la ventana del navegador.
-
-   Finalmente, vuelve a establecer el margen a 0.
-*/
+    color: white;
 
 
-/* TODO 20 - Diferenciar margin y padding.
+    /* Centra horizontalmente el contenido en línea
+       del pie de página. */
 
-   Añade un margen exterior de 20 píxeles al menú
-   de navegación.
-
-   Establece también un padding de 30 píxeles.
-
-   Observa qué espacio se genera dentro del menú
-   y qué espacio se genera fuera de él.
-*/
+    text-align: center;
 
 
-/* TODO 21 - Separar los enlaces del menú.
+    /* Añade 20px de espacio interior en los
+       cuatro lados del pie de página. */
 
-   Añade la propiedad margin al selector nav a
-   para generar una separación de 10 píxeles
-   alrededor de cada enlace.
-
-   Comprueba cómo cambia la distribución horizontal
-   de las opciones del menú.
-*/
+    padding: 20px;
+}
 
 
-/* TODO 22 - Añadir espacio interior a los enlaces.
+/* Selector descendiente.
 
-   Añade la propiedad padding al selector nav a
-   con un valor de 10 píxeles.
+   Selecciona exclusivamente los párrafos que se
+   encuentran dentro de un elemento footer.
 
-   Establece también un color de fondo diferente
-   para los enlaces.
+   Los párrafos tienen un color asignado directamente
+   mediante el selector general p.
 
-   Comprueba visualmente la diferencia entre el
-   margen exterior y el espacio interior.
-*/
+   Por este motivo, no heredan automáticamente
+   el color blanco establecido en footer. */
+
+footer p {
+
+    /* Establece el color blanco para los párrafos
+       del pie de página.
+
+       El selector footer p tiene mayor especificidad
+       que el selector p.
+
+       Por tanto, esta declaración prevalece sobre
+       el color general de los párrafos. */
+
+    color: white;
+}
 
 
 /* =====================================================
-   BLOQUE 5. SELECTORES DE ETIQUETA
+   12. CONTENIDO PRINCIPAL
+   Dimensiones y centrado de contenedores
    ===================================================== */
 
+/* Selecciona el elemento main del documento.
 
-/* TODO 23 - Estilizar todos los párrafos.
+   Este elemento semántico contiene el contenido
+   principal de la página web. */
 
-   Crea una nueva regla CSS utilizando el selector p.
+main {
 
-   Establece las siguientes propiedades:
+    /* Establece una anchura máxima de 1200px.
 
-       Color del texto: gris oscuro.
-       Tamaño de fuente: 1.1rem.
-       Altura de línea: 1.8.
+       A diferencia de width, max-width no obliga
+       al elemento a tener siempre esa anchura.
 
-   Comprueba si todos los párrafos presentan
-   exactamente el mismo aspecto.
-*/
+       Si existe suficiente espacio disponible,
+       main podrá alcanzar los 1200px.
 
+       Si la ventana es más estrecha, el elemento
+       podrá reducir su anchura.
 
-/* TODO 24 - Estilizar todos los artículos.
+       Esto supone una primera aproximación
+       al diseño web adaptable o responsive.
 
-   Crea una nueva regla utilizando el selector article.
+       Como utilizamos border-box, los 1200px
+       incluyen el contenido, el padding y
+       cualquier borde que pudiera tener. */
 
-   Establece las siguientes propiedades:
-
-       Fondo blanco.
-       Espacio interior de 20 píxeles.
-       Margen exterior de 15 píxeles.
-
-   Comprueba cómo cambia la presentación de los
-   productos del catálogo.
-*/
+    max-width: 1200px;
 
 
-/* TODO 25 - Estilizar el pie de página.
+    /* Establece los márgenes superior e inferior
+       en 0 y los márgenes horizontales en auto.
 
-   Crea una nueva regla utilizando el selector footer.
+       Cuando la anchura del contenedor es inferior
+       al espacio disponible, el navegador reparte
+       el espacio sobrante entre ambos lados.
 
-   Establece las siguientes propiedades:
+       De esta manera conseguimos centrar
+       horizontalmente el contenido principal
+       de la página. */
 
-       Fondo azul oscuro.
-       Texto blanco.
-       Texto centrado.
-       Espacio interior de 20 píxeles.
-*/
+    margin: 0 auto;
+
+
+    /* Añade 20px de espacio interior en los
+       cuatro lados del elemento main.
+
+       Evita que el contenido quede pegado a los
+       límites de su contenedor, especialmente
+       cuando reducimos la anchura de la ventana. */
+
+    padding: 20px;
+}
 
 
 /* =====================================================
-   BLOQUE 6. SELECTORES DE CLASE
+   FIN DE LA HOJA DE ESTILOS
    ===================================================== */
-
-
-/* TODO 26 - Personalizar la marca comercial.
-
-   Localiza en el HTML el elemento que contiene
-   el texto "Tradición · Calidad · Sabor a mar".
-
-   Comprueba si tiene asignada una clase.
-
-   Utiliza esa clase para aplicar:
-
-       Color marrón.
-       Tamaño de fuente de 1.1rem.
-       Texto en cursiva.
-*/
-
-
-/* TODO 27 - Personalizar los precios.
-
-   Localiza en el HTML los elementos que contienen
-   los precios de los productos.
-
-   Identifica la clase que comparten y crea una
-   regla CSS para aplicar:
-
-       Color verde oscuro.
-       Tamaño de fuente de 1.5rem.
-       Texto centrado.
-
-   Comprueba que una única regla permite modificar
-   varios elementos del documento.
-*/
-
-
-/* TODO 28 - Personalizar las tarjetas de productos.
-
-   Localiza la clase que comparten las tarjetas
-   del catálogo de productos.
-
-   Utiliza un selector de clase para establecer:
-
-       Fondo blanco.
-       Espacio interior de 25 píxeles.
-       Margen exterior de 20 píxeles.
-
-   Comprueba la diferencia entre seleccionar todos
-   los elementos article y seleccionar únicamente
-   los que pertenecen a una determinada clase.
-*/
-
-
